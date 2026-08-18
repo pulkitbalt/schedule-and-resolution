@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Agent {
+  id          String               @id @db.Uuid
+  name        String               @db.VarChar(120)
+  email       String               @unique @db.VarChar(320)
+  createdAt   DateTime             @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime             @map("updated_at") @db.Timestamptz(3)
+  assignments ScheduleAssignment[]
+
+  @@map("agents")
+}
+
+model Schedule {
+  id          String               @id @db.Uuid
+  name        String               @db.VarChar(120)
+  startAt     DateTime             @map("start_at") @db.Timestamptz(3)
+  endAt       DateTime             @map("end_at") @db.Timestamptz(3)
+  createdAt   DateTime             @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime             @map("updated_at") @db.Timestamptz(3)
+  assignments ScheduleAssignment[]
+
+  @@unique([name, startAt, endAt], map: "schedules_identity_key")
+  @@index([startAt, endAt], map: "schedules_start_end_idx")
+  @@map("schedules")
+}
+
+model ScheduleAssignment {
+  id         String   @id @db.Uuid
+  scheduleId String   @map("schedule_id") @db.Uuid
+  agentId    String   @map("agent_id") @db.Uuid
+  createdAt  DateTime @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime @map("updated_at") @db.Timestamptz(3)
+  schedule   Schedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  agent      Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([scheduleId, agentId], map: "schedule_assignments_unique_pair")
+  @@index([agentId, scheduleId], map: "schedule_assignments_agent_idx")
+  @@map("schedule_assignments")
+}
+
+model Ticket {
+  id        String   @id @db.Uuid
+  startAt   DateTime @map("start_at") @db.Timestamptz(3)
+  endAt     DateTime @map("end_at") @db.Timestamptz(3)
+  createdAt DateTime @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @map("updated_at") @db.Timestamptz(3)
+
+  @@index([createdAt(sort: Desc)], map: "tickets_created_at_idx")
+  @@map("tickets")
+}

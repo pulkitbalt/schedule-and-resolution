@@ -1,0 +1,24 @@
+{
+  "name": "schedule-and-resolution",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "install:workspaces": "npm install --workspaces --include-workspace-root",
+    "prebuild": "npm run prisma:generate",
+    "build": "npm run build --workspaces --if-present",
+    "pretest": "npm run prisma:generate",
+    "test": "npm run test --workspaces --if-present",
+    "test:integration": "npm run test:integration --workspace apps/api",
+    "pretypecheck": "npm run prisma:generate",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "prisma:generate": "npm exec --workspace apps/api -- prisma generate",
+    "prisma:migrate:deploy": "npm exec --workspace apps/api -- prisma migrate deploy",
+    "prisma:seed": "npm exec --workspace apps/api -- tsx prisma/seed.ts"
+  }
+}

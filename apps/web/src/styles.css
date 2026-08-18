@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body { margin: 0; min-width: 320px; min-height: 100vh; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+  button, input, select { font: inherit; }
+  dialog::backdrop { backdrop-filter: blur(3px); }
+}
+
+@layer components {
+  .field {
+    @apply block min-h-11 w-full rounded-lg border border-ink/20 bg-white px-3 py-2 text-sm font-normal text-ink outline-none transition placeholder:text-ink/35 focus:border-moss focus:ring-2 focus:ring-moss/20;
+  }
+  .eyebrow {
+    @apply mb-2 text-xs font-bold uppercase tracking-[0.2em] text-moss;
+  }
+  .page-title {
+    @apply max-w-3xl font-serif text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl;
+  }
+}

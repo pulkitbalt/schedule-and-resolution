@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.envrc
+**/node_modules
+**/dist
+**/coverage
+docs
+README.md
+npm-debug.log*
